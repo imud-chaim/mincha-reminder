@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תזכורת מנחה</title>
+<meta name="description" content="תוכנה חינמית ל-Windows שמזכירה להתפלל מנחה לפני השקיעה בעיר שלכם. 207 ערים בארץ ובעולם.">
+<meta property="og:image" content="https://imud-chaim.github.io/mincha-reminder/poster.jpg">
+<meta property="og:title" content="תזכורת מנחה">
+<meta property="og:description" content="הודעה קטנה במחשב, 15 דקות לפני השקיעה. להורדה בחינם.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color-scheme:dark;background:#1b1840;color:#fff6e8;font:17px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Frank Ruhl Libre","Times New Roman",serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,76px);font-weight:700}
+h2{font-size:clamp(30px,4.4vw,42px);font-weight:700}
+p{margin:0;max-width:62ch}
+a{color:#ffd79a}
+img,video{max-width:100%;height:auto;display:block}
+section,header,footer{padding:clamp(44px,7vw,88px) max(5vw,18px)}
+.in{max-width:1080px;margin:auto}
+:focus-visible{outline:3px solid #ffd79a;outline-offset:3px}
+.btn{display:inline-block;background:#c44726;color:#fff;text-decoration:none;font-weight:700;font-size:20px;padding:15px 34px;border-radius:12px}
+.btn:hover{background:#a93a1d}
+.small{font-size:15px;color:#e6d3dc}
+
+header{position:relative;background:linear-gradient(#2e265c,#6d3f78 48%,#d9704f 82%,#f2a765);padding-bottom:clamp(150px,20vw,240px);text-align:center;overflow:hidden}
+header .in{position:relative;z-index:2;display:grid;justify-items:center;gap:20px}
+header p{font-size:clamp(19px,2.6vw,23px)}
+header .small{color:#fff0e2}
+.land{position:absolute;inset:auto 0 -1px;width:100%;height:clamp(170px,26vw,320px)}
+
+.film{background:#26224a;padding-top:0}
+.film video{width:100%;border-radius:16px;margin-top:-70px;position:relative;z-index:3;box-shadow:0 18px 50px #0b092480;aspect-ratio:16/9;background:#1b1840}
+.film .small{margin-top:12px}
+
+.does .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+.does ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.does li{padding-inline-start:30px;position:relative}
+.does li::before{content:"";position:absolute;inset-inline-start:2px;top:.55em;width:12px;height:12px;border-radius:50%;background:#ffd79a}
+
+.get{background:#fff4e3;color:#2a2348}
+.get a:not(.btn){color:#96300f}
+.get .small{color:#5b5070}
+ol{margin:32px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;gap:30px}
+ol>li{counter-increment:n;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 16px}
+ol>li::before{content:counter(n);grid-row:1/9;width:52px;height:52px;border-radius:50%;background:#2e265c;color:#ffe2a0;font:700 26px/52px "Frank Ruhl Libre",serif;text-align:center}
+ol b{font-size:20px}
+ol>li>*{grid-column:2}
+.win{margin-top:12px;max-width:430px;background:#0b63b5;color:#fff;padding:20px 22px;font-size:15px;line-height:1.5}
+.win strong{display:block;font-size:20px;font-weight:600;margin-bottom:6px}
+.win u{background:#ffffff2e;padding:1px 6px}
+.win span{display:inline-block;border:2px solid #fff;padding:5px 16px;margin-top:12px}
+.news{background:#6d3f78}
+.news .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.news a{background:#fff4e3;color:#2a2348}
+.news a:hover{background:#ffe2a0}
+[hidden]{display:none!important}
+details{border-top:1px solid #ffffff30;padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:19px;min-height:32px}
+details p{margin-top:8px;color:#efe1e8}
+.faq h2{margin-bottom:22px}
+.eng{background:#26224a}
+.eng .in{display:grid;gap:14px;justify-items:start}
+footer{background:#141131;padding-block:34px;font-size:15px;color:#d9cbd8}
+footer .in{display:grid;gap:6px}
+@media(max-width:760px){.does .in{grid-template-columns:minmax(0,1fr)}.does img{order:2}.film video{margin-top:-40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <h1><img src="title-main.png" width="466" height="146" alt="תזכורת מנחה"></h1>
+    <p>הודעה קטנה קופצת במחשב דקות לפני השקיעה, כדי שלא תפספסו את התפילה.</p>
+    <a class="btn" id="download" href="https://github.com/imud-chaim/mincha-reminder/releases/latest/download/MinchaReminder-Setup.exe">להורדה בחינם</a>
+    <p class="small">ל-Windows 10 ו-11. קובץ אחד קטן, בלי הרשאות מנהל.</p>
+  </div>
+  <svg class="land" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><radialGradient id="g"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".8"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="600" cy="170" r="190" fill="url(#g)"/><circle cx="600" cy="170" r="74" fill="#ffe9b8"/>
+    <path d="M0 190Q160 130 330 175T680 180T1000 160T1200 185V300H0Z" fill="#7c4478"/>
+    <path d="M0 235Q220 185 440 225T860 215T1200 225V300H0Z" fill="#4b3268"/>
+    <path fill="#26224a" d="M0 300V262H60V240H120V262H170V232A34 34 0 0 1 238 232V262H290V246H372V262H430V228H436V206H442V228H450V262H520V244H590V262H640V236A28 28 0 0 1 696 236V262H760V240H838V262H900V250H960V226A36 36 0 0 1 1032 226V262H1090V244H1150V262H1200V300Z"/>
+    <g fill="#ffd79a"><path d="M82 262v-8a5 5 0 0 1 10 0v8zM200 254v-9a5 5 0 0 1 10 0v9zM322 266v-9a5 5 0 0 1 10 0v9zM550 266v-9a5 5 0 0 1 10 0v9zM664 256v-9a5 5 0 0 1 10 0v9zM794 264v-9a5 5 0 0 1 10 0v9zM992 250v-9a5 5 0 0 1 10 0v9zM1114 268v-9a5 5 0 0 1 10 0v9z"/></g>
+  </svg>
+</header>
+
+<section class="film">
+  <div class="in">
+    <video controls preload="none" playsinline poster="poster.jpg" src="mincha-reminder.mp4"></video>
+    <p class="small">לחן, מילים ושירה: מענדל ראטה</p>
+  </div>
+</section>
+
+<section class="does">
+  <div class="in">
+    <img src="popup.png" width="1080" height="774" alt="ההודעה שקופצת: 15 דקות לשקיעה, השקיעה בירושלים בשעה 16:47, עם כפתורים לסגירה ולהזכרה חוזרת">
+    <div>
+      <h2><img src="title-does.png" width="469" height="66" alt="קופצת בזמן, ושותקת כשצריך"></h2>
+      <ul>
+        <li>בימים ראשון עד חמישי, 15 דקות לפני השקיעה או כמה שתבחרו.</li>
+        <li>לא קופצת בשישי, בשבת, בערבי חג ובחגים. חול המועד לבחירתכם.</li>
+        <li>207 ערים בארץ ובעולם, או מיקום שמזינים לבד.</li>
+        <li>שקיעה נראית לפי גובה העיר, או שקיעה מישורית.</li>
+        <li>נוסח חופשי להודעה, בעברית או באנגלית.</li>
+        <li>התזכורות עובדות גם בלי אינטרנט.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="get" id="install">
+  <div class="in">
+    <h2><img src="title-install.png" width="220" height="73" alt="איך מתקינים"></h2>
+    <ol>
+      <li><b>מורידים את הקובץ</b><p>אם הדפדפן מזהיר שהקובץ לא נפוץ, בוחרים לשמור אותו.</p><p style="margin-top:12px"><a class="btn" href="https://github.com/imud-chaim/mincha-reminder/releases/latest/download/MinchaReminder-Setup.exe">להורדה בחינם</a></p></li>
+      <li><b>פותחים אותו</b><p>ייתכן ש-Windows יציג חלון כחול, כי לתוכנה אין חתימה דיגיטלית בתשלום. לוחצים על "מידע נוסף" ואז על "הפעל בכל זאת".</p>
+        <div class="win" role="img" aria-label="איור של חלון האזהרה: לוחצים על מידע נוסף ואז על הפעל בכל זאת"><strong>Windows הגן על המחשב שלך</strong>הפעלת יישום זה עלולה לסכן את המחשב. <u>מידע נוסף</u><br><span>הפעל בכל זאת</span></div>
+        <p class="small">איור להמחשה. הנוסח המדויק יכול להשתנות.</p></li>
+      <li><b>לוחצים "התקנה"</b><p>עם אנטי-וירוס כמו Avast ההפעלה הראשונה עשויה להימשך כחצי דקה, כי הוא בודק את הקובץ. אם החלון נסגר ונפתח שוב, ממשיכים בחלון החדש.</p></li>
+      <li><b>בוחרים עיר ולוחצים "שמירה"</b><p>זהו. התוכנה עולה לבד עם המחשב, ונמצאת כאייקון של שקיעה ליד השעון.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="news" id="news" hidden>
+  <div class="in">
+    <div><h2><img src="title-news.png" width="512" height="64" alt="רוצים לשמוע על גרסאות חדשות?"></h2><p>ההרשמה היא רשות. הפרטים ישמשו רק לעדכונים על התוכנה.</p></div>
+    <a class="btn" id="form" href="#">להרשמה</a>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="in">
+    <h2><img src="title-faq.png" width="242" height="70" alt="שאלות נפוצות"></h2>
+    <details><summary>איך מעדכנים?</summary><p>לחיצה ימנית על האייקון ליד השעון, ואז "בדיקת עדכונים". אם יש גרסה חדשה היא תותקן בלחיצה, וההגדרות יישמרו.</p></details>
+    <details><summary>האם התוכנה אוספת עליי מידע?</summary><p>לא. ההגדרות נשמרות רק במחשב שלכם. התוכנה פונה לאינטרנט רק כשאתם לוחצים "בדיקת עדכונים", ואז היא פונה לאתר שממנו יורדים העדכונים.</p></details>
+    <details><summary>עד כמה הזמנים מדויקים?</summary><p>הם מחושבים לפי המיקום והגובה של העיר. הרים, בניינים ומזג האוויר יכולים להשפיע על השקיעה בפועל, ולכן כדאי להשוות ללוח המקומי ולא להמתין לדקה האחרונה.</p></details>
+    <details><summary>איך מסירים?</summary><p>בהגדרות Windows, תחת "אפליקציות", בוחרים "תזכורת מנחה" ואז "הסר התקנה".</p></details>
+  </div>
+</section>
+
+<section class="eng" lang="en" dir="ltr">
+  <div class="in">
+    <h2>In English</h2>
+    <p>Mincha Reminder is a free Windows app that shows a message before sunset in your city, Sunday to Thursday, except Erev Yom Tov and Yom Tov. It covers 207 cities worldwide and has a full English mode.</p>
+    <p>Download and open the file. If Windows shows a blue warning, choose "More info", then "Run anyway". Press Install, pick English at the top of the settings window, choose your city and press Save.</p>
+    <a class="btn" href="https://github.com/imud-chaim/mincha-reminder/releases/latest/download/MinchaReminder-Setup.exe">Free download</a>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <p>חינם, לזיכוי הרבים.</p>
+    <p>פותח על ידי <span id="maker">מהקולמוס לדפוס</span></p>
+  </div>
+</footer>
+
+<script>
+{
+  // שני דברים למילוי לפני הפרסום. ריק = לא מוצג.
+
+  const formUrl = '';       // טופס ההרשמה לעדכונים
+  const makerUrl = '';      // אתר העסק
+
+  if (formUrl) { document.getElementById('form').href = formUrl; document.getElementById('news').hidden = false; }
+  if (makerUrl) {
+    const a = document.createElement('a'), s = document.getElementById('maker');
+    a.href = makerUrl; a.textContent = s.textContent; s.replaceWith(a);
+  }
+}
+</script>
+</body>
+</html>
